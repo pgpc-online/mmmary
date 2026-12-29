@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>mmmary</title>
+<meta name="claude:search" content="A prototype personal cookbook for saving your own cooking and baking recipes with photos, ingredients, steps and notes. Search, mark favorites, and unlock a random recipe of the day at 30 recipes. Recipes stay in this browser.">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f8;--card:#fff;--ink:#251b2b;--mute:#6d6272;--line:#e4dde8;--accent:#63399a;--on:#fff;--soft:#eee6f7;--plum:#35213f;--heart:#b0362c;--check:#8a5bbd33;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#19131d;--card:#241c29;--ink:#f3edf5;--mute:#b4a8ba;--line:#3b3042;--accent:#c5a3ee;--on:#22132e;--soft:#372747;--plum:#3f2850;--heart:#ff8f83;--check:#c5a3ee2b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#19131d;--card:#241c29;--ink:#f3edf5;--mute:#b4a8ba;--line:#3b3042;--accent:#c5a3ee;--on:#22132e;--soft:#372747;--plum:#3f2850;--heart:#ff8f83;--check:#c5a3ee2b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+header,main{max-width:960px;margin:auto;padding:14px 20px}main{padding-bottom:120px}
+h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.2;margin:0 0 12px;overflow-wrap:anywhere}
+h1{font-size:clamp(30px,6vw,46px);margin:12px 0 20px}h2{font-size:26px}h3{font-size:20px}
+.logo{font:26px 'Young Serif',Georgia,serif;color:var(--accent)}
+button{font:inherit;font-weight:500;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 16px;min-height:44px}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.p{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+label{display:block;font-weight:600}
+input,textarea{display:block;width:100%;font:inherit;font-weight:400;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:6px 0 18px}
+section+*,.sec{margin-top:36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tile{flex:1;display:flex;flex-direction:column;width:100%;padding:0;border:0;border-radius:0;text-align:left}
+.tile h3{font-size:19px;margin:14px 14px 8px}
+.heart{position:absolute;top:10px;right:10px;width:44px;padding:0;border-radius:50%;color:var(--heart);font-size:22px}
+.pic{aspect-ratio:4/3;width:100%;object-fit:cover;display:grid;place-items:center;background:linear-gradient(90deg,var(--check) 50%,#0000 0) 0 0/36px 36px,linear-gradient(var(--check) 50%,#0000 0) 0 0/36px 36px,var(--card)}
+.pic span{display:grid;place-items:center;width:2em;height:2em;border-radius:50%;background:var(--card);color:var(--accent);font:30px 'Young Serif',Georgia,serif}
+.acts{display:flex;justify-content:flex-end;gap:4px;padding:0 6px 6px}
+.acts button{border:0;background:none;font-size:14px;color:var(--mute);padding:8px 10px}
+.danger,.acts .danger{color:var(--heart)}
+.today{background:var(--plum);color:#fff;border-radius:18px;overflow:hidden;display:flex;flex-wrap:wrap;margin-bottom:16px}
+.today>div{flex:1 1 240px;padding:28px;min-width:0;align-self:center}.today p{margin:0;color:#dcc8f5}.today h2{font-size:32px;margin:6px 0 18px}
+.today>.pic{flex:1 1 240px;width:auto;min-width:0}
+.two{display:flex;gap:12px;flex-wrap:wrap}.two button{flex:1 1 160px;max-width:240px}
+.recents{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.recent{display:flex;align-items:center;gap:14px;text-align:left;padding:8px;min-width:0}
+.recent .pic{width:64px;aspect-ratio:1;border-radius:8px;flex:none;background-size:16px 16px}.recent .pic span{font-size:18px}
+.recent b{display:block;font-weight:600}.recent small,.mute{color:var(--mute)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}.top span{flex:1}
+.hero{max-height:420px;aspect-ratio:16/9;border-radius:18px}
+.cols{display:grid;gap:28px;margin-top:20px}.cols>*{min-width:0;overflow-wrap:anywhere}
+.ing{list-style:none;margin:0;padding:6px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.ing li{padding:10px 0;border-bottom:1px solid var(--line)}.ing li:last-child{border:0}
+.steps{margin:0;padding-left:28px}.steps li{padding-left:8px;margin-bottom:16px}.steps li::marker{font-family:'Young Serif',serif;color:var(--accent)}
+.pre{white-space:pre-wrap}.narrow{max-width:600px;margin:auto}
+.empty{text-align:center;padding:36px 20px;border:2px dashed var(--line);border-radius:16px;color:var(--mute)}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{border:0;background:none;font-size:13px;color:var(--mute);padding:4px}nav span{display:block;width:56px;margin:auto;border-radius:20px;font-size:20px}
+nav .on{color:var(--accent);font-weight:600}nav .on span{background:var(--soft)}
+.toast{position:fixed;z-index:6;left:16px;right:16px;bottom:calc(90px + env(safe-area-inset-bottom,0px));max-width:420px;margin:auto;display:flex;justify-content:space-between;align-items:center;background:var(--plum);color:#fff;border-radius:12px;padding:8px 8px 8px 18px}
+@media(min-width:720px){
+header{padding-top:20px}main{padding-bottom:48px}
+nav{position:absolute;bottom:auto;top:calc(14px + env(safe-area-inset-top,0px));left:auto;right:max(20px,calc(50% - 460px));display:flex;gap:4px;border:0;background:none;padding:0}
+nav button{font-size:15px;padding:8px 14px}nav span{display:inline;margin-right:6px;font-size:16px}nav .on{background:var(--soft)}nav .on span{background:none}
+.cols{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.toast{bottom:24px}}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;margin:6px 0 18px;padding:24px 16px;text-align:center;background:var(--card);border:1.5px dashed var(--line);border-radius:14px}
+.drop:hover{border-color:var(--accent);background:var(--soft)}.drop:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.drop input{position:absolute;inset:0;opacity:0;margin:0;padding:0;cursor:pointer}
+.drop svg{color:var(--accent);margin-bottom:6px}.drop b{color:var(--accent);font-weight:600}.drop small{font-weight:400;color:var(--mute)}
+.drop .pic{max-height:240px;border-radius:8px;margin-bottom:10px}
+.back{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--mute);padding:8px 8px 8px 0}.back:hover{color:var(--accent)}
+.back::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);margin:0 4px}
+.formacts{display:flex;justify-content:flex-end;gap:10px}.formacts button{min-width:120px}
+@media(prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes pop{40%{transform:scale(1.35)}70%{transform:scale(.9)}}
+@keyframes wiggle{25%{transform:rotate(-9deg) scale(1.12)}65%{transform:rotate(7deg) scale(1.08)}}
+.enter>*{animation:rise .45s cubic-bezier(.2,.8,.2,1) backwards}
+.enter>:nth-child(2){animation-delay:.06s}.enter>:nth-child(3){animation-delay:.12s}.enter>:nth-child(n+4){animation-delay:.18s}
+.enter .card,.enter .ing li,.enter .steps li{animation:rise .45s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:.2s}
+.enter :is(.card,li):nth-child(2){animation-delay:.27s}.enter :is(.card,li):nth-child(3){animation-delay:.34s}.enter :is(.card,li):nth-child(n+4){animation-delay:.41s}
+button,.drop{transition:transform .15s,box-shadow .2s,background-color .2s,border-color .2s}
+button:active{transform:scale(.96)}
+.card{transition:transform .25s,box-shadow .25s}
+@media(hover:hover){.card:hover{transform:translateY(-5px);box-shadow:0 12px 26px #35213f26}.card:hover .pic span,.recent:hover .pic span{animation:wiggle .6s}}
+.pop{animation:pop .45s}
+nav .on span{animation:pop .4s}
+#m>.toast{animation:rise .3s}
+}
+button.logo{border:0;background:none;padding:0;font:26px 'Young Serif',Georgia,serif;color:var(--accent)}
+.logo span{display:inline-block}
+@media(prefers-reduced-motion:no-preference){
+@keyframes jiggle{20%{transform:translateY(-8px) rotate(-14deg)}45%{transform:translateY(2px) rotate(11deg)}70%{transform:rotate(-6deg)}}
+.logo.wig span{animation:jiggle .55s ease-in-out calc(var(--i)*70ms)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.panel input[type=text]{margin-bottom:0}.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg [aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.check{display:flex;justify-content:space-between;align-items:center;gap:12px}.check input{width:22px;height:22px;margin:0;accent-color:var(--accent)}
+.filebtn{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border:1px solid var(--line);border-radius:10px;font-weight:500}
+.filebtn:focus-within{outline:3px solid var(--accent)}.filebtn input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+[data-motion=off] *{animation:none!important;transition:none!important}
+header{display:flex;justify-content:space-between;align-items:center}
+header .gear{width:44px;height:44px;padding:0;border-radius:50%;font-size:22px;color:var(--mute)}
+header .gear.on{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+@media(min-width:720px){nav{top:calc(14px + env(safe-area-inset-top,0px));right:calc(max(20px,50% - 460px) + 56px)}header{padding-top:14px}}
+</style></head><body>
+<header><button class="logo" id="logo" type="button" aria-label="mmmary"><span aria-hidden="true" style="--i:0">m</span><span aria-hidden="true" style="--i:1">m</span><span aria-hidden="true" style="--i:2">m</span><span aria-hidden="true" style="--i:3">a</span><span aria-hidden="true" style="--i:4">r</span><span aria-hidden="true" style="--i:5">y</span></button><button class="gear" data-go="settings" aria-label="Settings" title="Settings">⚙</button></header>
+<main id="m"></main>
+<nav><button data-go="home"><span>▤</span>Cookbook</button><button data-go="form"><span>＋</span>Add recipe</button><button data-go="fav"><span>♡</span>Favorites</button></nav>
+<script>
+const KEY='recipebox.v1',GOAL=30,m=document.getElementById('m');
+let db={list:[],pick:null,seen:[]};
+try{db=JSON.parse(localStorage.getItem(KEY))||db}catch(e){}
+db.list=db.list.filter(r=>!(/^s[12]$/.test(r.id)&&r.name.endsWith('(sample)')));
+if(!db.seeded){if(!db.list.length)db.list.push({id:'s0',name:'Banana bread (sample)',ing:'3 ripe bananas\n250 g flour\n100 g sugar\n2 eggs',steps:'Mash the bananas.\nMix everything.\nBake until a skewer comes out clean.',notes:'',photo:'',fav:false});db.seeded=true}
+try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}
+let s={view:'home',id:null,q:'',draft:null,preview:false,del:false},err='';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){return false}};
+const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pic=r=>r.photo?`<img class="pic" alt="" src="${esc(r.photo)}">`:`<div class="pic"><span>${esc(r.name[0]||'?')}</span></div>`;
+const tile=r=>`<div class="card"><button class="tile" data-open="${r.id}">${pic(r)}<h3>${esc(r.name)}</h3></button><button class="heart" data-heart="${r.id}" aria-label="Favorite" aria-pressed="${!!r.fav}">${r.fav?'♥':'♡'}</button><div class="acts"><button data-edit="${r.id}">✎ Edit</button><button class="danger" data-remove="${r.id}">🗑 Delete</button></div></div>`;
+const when=t=>{const d=Math.round((new Date().setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/864e5);return d<1?'Today':d===1?'Yesterday':d+' days ago'};
+function recent(){const l=db.list.filter(r=>r.opened).sort((a,b)=>b.opened-a.opened).slice(0,2);return l.length?`<div class="sec"><h2>Recently opened</h2><div class="recents">${l.map(r=>`<button class="recent" data-open="${r.id}">${pic(r)}<span><b>${esc(r.name)}</b><small>${when(r.opened)}</small></span></button>`).join('')}</div></div>`:''}
+function daily(){
+ const day=new Date().toDateString(),has=id=>db.list.some(r=>r.id===id);
+ if(!db.pick||db.pick.day!==day||!has(db.pick.id)){
+  let left=db.list.filter(r=>!db.seen.includes(r.id));
+  if(!left.length){db.seen=[];left=db.list}
+  const r=left[Math.random()*left.length|0];
+  db.pick={day,id:r.id};db.seen.push(r.id);save();
+ }
+ return db.list.find(r=>r.id===db.pick.id);
+}
+function today(){
+ if(db.list.length<GOAL)return '';
+ const r=daily();return `<section class="today"><div><p>Today’s recipe</p><h2>${esc(r.name)}</h2><button data-open="${r.id}">Open recipe</button></div>${pic(r)}</section>`;
+}
+function results(){
+ const q=s.q.toLowerCase(),l=db.list.filter(r=>(s.view!=='fav'||r.fav)&&(r.name+' '+r.ing).toLowerCase().includes(q));
+ return l.length?`<div class="grid">${l.map(tile).join('')}</div>`:`<p class="empty">${s.q?'No recipes match your search.':s.view==='fav'?'No favorites yet. Open a recipe and tap the heart.':'Your box is empty. Add your first recipe.'}</p>`;
+}
+const lines=(t,plain)=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>`<li>${esc(plain?x:x.replace(/^\d+[.)]\s+/,''))}</li>`).join('');
+db.prefs={name:'Mary',theme:'system',motion:true,...db.prefs};
+const apply=()=>{const d=document.documentElement;d.dataset.motion=db.prefs.motion?'on':'off';if(db.prefs.theme!=='system')d.dataset.theme=db.prefs.theme};
+apply();
+let note='';
+const settings=()=>`<div class="narrow"><h1>Settings</h1><div class="panel"><label>Your name<input type="text" id="uname" maxlength="30" value="${esc(db.prefs.name)}"></label></div><div class="panel"><h3>Theme</h3><div class="seg">${[['system','Auto'],['light','Light'],['dark','Dark']].map(([v,t])=>`<button data-set-theme="${v}" aria-pressed="${db.prefs.theme===v}">${t}</button>`).join('')}</div></div><div class="panel"><label class="check">Animations<input type="checkbox" id="motion" ${db.prefs.motion?'checked':''}></label></div><div class="panel"><h3>Backup</h3><p class="mute">Save a copy of your recipes, or bring one back. Restoring adds missing recipes and keeps the ones you have.</p><div class="row"><button data-act="export">Download backup</button><label class="filebtn">Restore backup<input type="file" id="restore" accept=".json,application/json"></label></div><p role="status">${esc(note)}</p></div></div>`;
+function backup(){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({recipes:db.list})],{type:'application/json'}));a.download='mmmary-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+async function restore(file){
+ try{
+  const have=new Set(db.list.map(r=>r.id)),str=v=>typeof v==='string'?v:'';
+  const add=JSON.parse(await file.text()).recipes.filter(r=>r&&/^[\w-]+$/.test(r.id)&&str(r.name)&&!have.has(r.id)).map(r=>({id:r.id,name:r.name,ing:str(r.ing),steps:str(r.steps),notes:str(r.notes),photo:str(r.photo).startsWith('data:image/')?r.photo:'',fav:!!r.fav}));
+  const old=db.list;db.list=[...old,...add];
+  if(save())note=add.length?`Recipes restored: ${add.length}`:'No new recipes in that backup.';
+  else{db.list=old;note='Could not restore. Browser storage is full or blocked.'}
+ }catch(e){note='That file is not an mmmary backup.'}
+ render();
+}
+m.addEventListener('change',e=>{
+ if(e.target.id==='motion'){db.prefs.motion=e.target.checked;save();apply()}
+ else if(e.target.id==='restore'&&e.target.files[0])restore(e.target.files[0]);
+});
+let shown;
+function render(){
+ const key=s.view+(s.view==='view'?s.id:'');
+ m.classList.remove('enter');
+ if(key!==shown){shown=key;void m.offsetWidth;m.classList.add('enter')}
+ setTimeout(()=>{if(s.undo)m.insertAdjacentHTML('beforeend',`<div class="toast" role="status">Recipe deleted <button data-act="undo">Undo</button></div>`)});
+ const r=db.list.find(x=>x.id===s.id);
+ document.querySelectorAll('nav button,.gear').forEach(b=>b.classList.toggle('on',b.dataset.go===s.view));
+ if(s.view==='view'&&r){
+  m.innerHTML=`<div class="row top"><button class="back" data-go="home">Back</button><span></span><button data-edit="${r.id}">✎ Edit</button><button class="danger" data-remove="${r.id}">🗑 Delete</button></div>${pic(r).replace('class="pic"','class="pic hero"')}<h1>${esc(r.name)}</h1><button data-act="fav" aria-pressed="${!!r.fav}">${r.fav?'♥ Favorited':'♡ Favorite'}</button><div class="cols"><section><h2>Ingredients</h2><ul class="ing">${lines(r.ing,true)}</ul></section><div style="margin:0"><h2>Instructions</h2><ol class="steps">${lines(r.steps)}</ol>${r.notes?`<h3>Notes</h3><p class="pre">${esc(r.notes)}</p>`:''}</div></div>`;
+ }else if(s.view==='settings'){
+  m.innerHTML=settings();
+ }else if(s.view==='form'){
+  const d=s.draft;
+  m.innerHTML=`<div class="narrow"><h1>${d.id?'Edit recipe':'Add recipe'}</h1><form><label>Photo (optional)<span class="drop">${d.photo?`<img class="pic" alt="Preview" src="${esc(d.photo)}">`:'<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>'}<b>${d.photo?'Change photo':'Upload a photo'}</b><small>Click or drag an image here</small><input type="file" accept="image/*" id="file"></span></label><label>Recipe name<input id="name" required placeholder="What did you make?" value="${esc(d.name)}"></label><label>Ingredients<textarea id="ing" rows="6" required placeholder="One ingredient per line">${esc(d.ing)}</textarea></label><label>Instructions<textarea id="steps" rows="8" required placeholder="Write the steps, one per line">${esc(d.steps)}</textarea></label><label>Notes (optional)<textarea id="notes" rows="3" placeholder="Temperature, timing, tips or swaps">${esc(d.notes)}</textarea></label><p role="alert">${esc(err)}</p><div class="formacts"><button type="button" ${d.id?`data-open="${d.id}"`:'data-go="home"'}>Cancel</button><button class="p">Save recipe</button></div></form></div>`;
+ }else{
+  if(s.view==='view')s.view='home';
+  m.innerHTML=(s.view==='home'?`<h1>What's cooking${db.prefs.name.trim()?', '+esc(db.prefs.name.trim()):''}?</h1>${today()}<div class="two"><button class="p" data-go="form">＋ Add recipe</button><button data-go="fav">♡ Favorites</button></div>${recent()}`:'')+`<h2 class="sec">${s.view==='fav'?'Favorites':'All recipes'}</h2><input id="q" type="search" aria-label="Search" placeholder="Search by name or ingredient" value="${esc(s.q)}"><div id="res">${results()}</div>`;
+ }
+}
+const logo=document.getElementById('logo');
+logo.addEventListener('click',e=>{e.stopPropagation();logo.classList.remove('wig');void logo.offsetWidth;logo.classList.add('wig')});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const {go,open,act,heart,edit,remove}=b.dataset,r=db.list.find(x=>x.id===s.id);
+ const gone=s.undo;s.undo=null;
+ if(b.dataset.setTheme){db.prefs.theme=b.dataset.setTheme;if(db.prefs.theme==='system')delete document.documentElement.dataset.theme;save();apply();render();return}
+ if(act==='export'){backup();return}
+ if(heart){const x=db.list.find(y=>y.id===heart);x.fav=!x.fav;save();render();m.querySelector(`[data-heart="${heart}"]`)?.classList.add('pop');return}
+ if(edit){s.view='form';s.draft={...db.list.find(y=>y.id===edit)};err=''}
+ else if(remove){const i=db.list.findIndex(y=>y.id===remove);s.undo={r:db.list[i],i};db.list.splice(i,1);if(s.view==='view')s.view='home';save()}
+ else if(act==='undo'&&gone){db.list.splice(gone.i,0,gone.r);save()}
+ else if(go){s.view=go;s.q='';note='';err='';if(go==='form')s.draft={name:'',ing:'',steps:'',notes:'',photo:''}}
+ else if(open){s.view='view';s.id=open;const x=db.list.find(y=>y.id===open);x.opened=Date.now();save()}
+ else if(act==='preview')s.preview=true;
+ else if(act==='fav'){r.fav=!r.fav;save()}
+ else return;
+ render();if(act==='fav')m.querySelector('[data-act="fav"]')?.classList.add('pop');else scrollTo(0,0);
+});
+m.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.id==='uname'){db.prefs.name=t.value;save()}
+ else if(t.id==='q'){s.q=t.value;document.getElementById('res').innerHTML=results()}
+ else if(s.view==='form'&&t.id!=='file')s.draft[t.id]=t.value;
+});
+m.addEventListener('change',e=>{
+ if(e.target.id!=='file'||!e.target.files[0])return;
+ const img=new Image(),url=URL.createObjectURL(e.target.files[0]);
+ img.onload=()=>{const k=Math.min(1,700/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);s.draft.photo=c.toDataURL('image/jpeg',.7);URL.revokeObjectURL(url);render()};
+ img.onerror=()=>{err='That photo could not be read. Try a JPG or PNG.';render()};
+ img.src=url;
+});
+m.addEventListener('submit',e=>{
+ e.preventDefault();const d=s.draft,old=db.list.slice(),id=d.id||'r'+Date.now();
+ const r={...d,id,fav:!!d.fav};
+ db.list=d.id?db.list.map(x=>x.id===id?r:x):[r,...db.list];
+ if(save()){s.view='view';s.id=id;err=''}else{db.list=old;err='Could not save. Browser storage is full or blocked; try a recipe without a photo.'}
+ render();scrollTo(0,0);
+});
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>s);
+const start=d=>{if(d&&d.view)s=d;render()};
+hot?.ready?hot.ready(start):start(hot?.data);
+</script></body></html>
